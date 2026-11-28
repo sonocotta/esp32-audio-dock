@@ -1,5 +1,7 @@
 substitutions:
-  # Override in your own config with: ota_password: !secret ota_password
+  # Optional. To use a password, add to your own config:
+  #   substitutions:
+  #     ota_password: !secret ota_password
   ota_password: ""
   name: esp32-s2-test
   friendly_name: ESP32-S2-Solo Media Player
