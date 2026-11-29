@@ -16,6 +16,10 @@
 # ============================================================
 
 substitutions:
+  # Optional. To use a password, add to your own config:
+  #   substitutions:
+  #     ota_password: !secret ota_password
+  ota_password: ""
   name: hifi-esp32s3-input
   friendly_name: HiFi-ESP32-S3-Input
   task_stack_in_psram: "true"
@@ -106,7 +110,7 @@ api:
 ota:
   - platform: esphome
     id: ota_esphome
-    password: !secret ota_password
+    password: ${ota_password}
 
 wifi:
   ssid: !secret wifi_ssid

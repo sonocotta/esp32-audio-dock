@@ -10,6 +10,10 @@
 # ============================================================
 
 substitutions:
+  # Optional. To use a password, add to your own config:
+  #   substitutions:
+  #     ota_password: !secret ota_password
+  ota_password: ""
   name: louder-esp32s3-pro
   friendly_name: Louder-ESP32-Pro
   task_stack_in_psram: "true"
@@ -133,7 +137,7 @@ api:
 ota:
   - platform: esphome
     id: ota_esphome
-    password: !secret ota_password
+    password: ${ota_password}
 
 wifi:
   ssid: !secret wifi_ssid
