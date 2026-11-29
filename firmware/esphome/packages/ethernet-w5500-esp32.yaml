@@ -1,7 +1,7 @@
 # ============================================================
-# Ethernet W5500 - lwIP tuning for CLASSIC ESP32
+# Ethernet W5500 - lwIP tuning
 # ============================================================
-# Include after packages/ethernet-w5500.yaml, on `variant: esp32` boards only.
+# Include after packages/ethernet-w5500.yaml.
 #
 # Sendspin, speaker.media_player and rtsp_server all request ESPHome's
 # WiFi-tuned lwIP profile: a 65534-byte TCP receive window. The W5500 runs at
@@ -10,8 +10,24 @@
 # audible dropout. Bandwidth was never the limit (8Mbps for a ~1.5Mbps
 # stream); the window is. Measured 1212 -> 46 buffer overruns per hour.
 #
-# Not validated on ESP32-S3, which is why this is opt-in and chip-scoped
-# rather than part of ethernet-w5500.yaml.
+# ESP32-S3: measured, and it depends on the BUILD SHAPE, not the chip.
+#
+#   Dual-stack (`wifi:` present) needs nothing. Measured indistinguishable at
+#   512,000 and 16,384 byte windows - p99 9.7ms vs 10.2ms over 47 minutes
+#   each - because ethernet_component_esp32.cpp copies every received frame
+#   into PSRAM, and that copy is gated on USE_WIFI. The window is not the
+#   binding constraint there.
+#
+#   Ethernet-only (`wifi: !remove`, which every -eth factory image does) is
+#   a different firmware: no PSRAM relocation, and lwIP drops to a
+#   16,384-byte window with a 32-entry input mailbox. At an identical window
+#   that shape costs 2.7x the p99 of dual-stack (27.8ms vs 10.2ms). This
+#   package takes it to 17.0ms, a 39% improvement. Include it there.
+#
+# Still opt-in rather than folded into ethernet-w5500.yaml: dual-stack builds
+# gain nothing from it, and the window is also a throughput ceiling
+# (window/RTT), so 5,760 bytes over a 100ms WAN path caps a stream at
+# ~460kbps.
 #
 # Background and full measurements: sonocotta/esp32-audio-dock#183
 # ============================================================
