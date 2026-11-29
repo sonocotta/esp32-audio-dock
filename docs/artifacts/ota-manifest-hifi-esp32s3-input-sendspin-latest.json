@@ -1,14 +1,14 @@
 {
   "name": "hifi-esp32s3-input-sendspin",
-  "version": "2026.11.29-00e06f82",
+  "version": "2026.11.29-93be6cfa",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "bcbb98e8785f36c476f1401d45a42761",
+        "md5": "535447b5bb503e58a9eed308cd2888c5",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/hifi-esp32s3-input-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/00e06f82",
-        "summary": "HiFi-ESP32-S3-Input Sendspin source firmware 2026.11.29-00e06f82"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/93be6cfa",
+        "summary": "HiFi-ESP32-S3-Input Sendspin source firmware 2026.11.29-93be6cfa"
       }
     }
   ],
