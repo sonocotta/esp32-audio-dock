@@ -766,6 +766,40 @@ substitutions:
   # ... more pins
 ```
 
+### Choosing the TAS58xx EQ Layout
+
+TAS58xx boards ship three EQ layouts and select one with a substitution, so you
+can switch without editing the package list:
+
+```yaml
+substitutions:
+  tas58xx_eq: ganged   # ganged | biamp | presets
+```
+
+| value | package | what you get |
+|---|---|---|
+| `ganged` (default) | `dac-tas58xx.yaml` | one 15-band EQ applied to both channels |
+| `biamp` | `dac-tas58xx-biamp.yaml` | independent 15-band EQ per channel |
+| `presets` | `dac-tas58xx-presets.yaml` | bi-amp mode with high/low frequency filter presets |
+
+An unknown value fails the build rather than silently falling back.
+
+This matters most if you flashed a factory image and adopted the device in the
+ESPHome dashboard: the config you own is a thin wrapper that imports the board
+config as a package, so `substitutions:` is the only part you can change. Every
+other `tas58xx_*` knob overrides the same way. A subwoofer driving a single
+bridged driver, for example:
+
+```yaml
+substitutions:
+  tas58xx_eq: ganged
+  tas58xx_dac_mode: PBTL      # bridge both channels into one
+  tas58xx_mixer_mode: MONO
+  tas58xx_analog_gain: 0db
+  tas58xx_volume_max: 15dB
+  tas58xx_volume_min: -45dB
+```
+
 ### Advanced Configuration
 
 Most functionality is imported from packages. To customize:
@@ -889,6 +923,10 @@ The package system promotes code reusability across different hardware variants.
 - **`dac-tas58xx.yaml`**: TAS5805M/TAS5825M DAC using the unified `tas58xx` driver — 15-band EQ, mixer, gain control (Louder-ESP32, Louder-ESP32-Plus, Louder-ESP32-Mini, Louder-ESP32-Pro)
 - **`dac-tas58xx-biamp.yaml`**: TAS58xx in bi-amp mode with per-channel EQ
 - **`dac-tas58xx-presets.yaml`**: TAS58xx with high/low frequency filter presets for subwoofer/satellite setups
+
+  These three are mutually exclusive and chosen by the `tas58xx_eq`
+  substitution (`ganged` / `biamp` / `presets`) rather than by editing the
+  package list - see [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout).
 
 ### ADC Packages
 
