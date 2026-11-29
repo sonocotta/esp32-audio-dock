@@ -1,14 +1,14 @@
 {
   "name": "louder-esp32s3-mini-42-sendspin",
-  "version": "2026.11.29-cdcf888b",
+  "version": "2026.11.29-00e06f82",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "e7e7d198b5f630ea973075761342eee3",
+        "md5": "81248dfbe2741c72936f9ca16b8d7796",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/louder-esp32s3-mini-42-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/cdcf888b",
-        "summary": "Louder-ESP32-Mini (42mm) Sendspin firmware 2026.11.29-cdcf888b"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/00e06f82",
+        "summary": "Louder-ESP32-Mini (42mm) Sendspin firmware 2026.11.29-00e06f82"
       }
     }
   ],
