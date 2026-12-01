@@ -1,14 +1,14 @@
 {
   "name": "loud-esp32s3-plus-sendspin-eth",
-  "version": "2026.11.29-93be6cfa",
+  "version": "2026.12.01-bd6d78d9",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "0371bde55ffd3421569f1a4bcf85d96e",
+        "md5": "a7a305dbce9ca69e0f3fe47b5a301d3a",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/loud-esp32s3-plus-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/93be6cfa",
-        "summary": "Loud-ESP32-S3-Plus Sendspin Ethernet firmware 2026.11.29-93be6cfa"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/bd6d78d9",
+        "summary": "Loud-ESP32-S3-Plus Sendspin Ethernet firmware 2026.12.01-bd6d78d9"
       }
     }
   ],
