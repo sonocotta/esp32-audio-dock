@@ -72,8 +72,16 @@ update:
     update_interval: 6h
 
 # Lets anyone running their own ESPHome Dashboard "adopt" this device.
-# Points at the dev config, which runs Ethernet and Wi-Fi together - adopting
-# therefore gives you the dual-stack debug shape, not this single-interface one.
+# Points at the dev config, which defaults to `enable_lan: "false"` - Wi-Fi
+# only, because the W5500 is an add-on module most boards don't carry. This
+# image is the opposite: Ethernet with `wifi:` removed. So turn the LAN on in
+# the config your dashboard imported:
+#
+#   substitutions:
+#     enable_lan: "true"
+#
+# That still differs from this image - the dev config keeps Wi-Fi, giving the
+# dual-stack shape rather than this single-interface one.
 dashboard_import:
   package_import_url: github://sonocotta/esp32-audio-dock/firmware/esphome/2-loud-esp32/loud-esp32-s3-idf-sendspin.yaml@main
   import_full_config: false

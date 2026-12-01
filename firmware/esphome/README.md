@@ -1050,14 +1050,16 @@ Every board config carries the toggles its board actually supports — check the
 
 | Toggle | Usual default | Controls |
 | --- | --- | --- |
-| `enable_led` | `"true"` | WS2812 RGB LED on `rgb_led_pin`, and the playback handlers that drive it |
+| `enable_led` | `"false"` | WS2812 RGB LED on `rgb_led_pin`, and the playback handlers that drive it |
 | `enable_ir` | `"true"` | IR receiver on `ir_rx_pin` |
-| `enable_lan` | `"true"` | W5500 Ethernet, its diagnostic sensors, and the `network: priority:` list |
+| `enable_lan` | `"false"` | W5500 Ethernet, its diagnostic sensors, and the `network: priority:` list |
 | `enable_oled` | `"false"` | SH1106 OLED — clock when idle, track info when playing |
 | `enable_tft` | `"false"` | SPI TFT display (Louder-ESP32-Pro, in place of `enable_oled`) |
 | `sonocotta_ref` | `main` | The git ref the feature packages are pulled from — set it to the same ref you pinned the config at |
 
-A toggle's default always matches what the config did before the toggles existed, so importing a config and setting nothing behaves exactly as it always has. That means a display that used to be a commented-out line defaults to `"false"`, and hardware that was active defaults to `"true"`.
+Defaults follow what an ESP32-Audio-Dock board carries **as shipped**: the IR receiver is populated, so `enable_ir` defaults to `"true"`. The RGB LED, the W5500 Ethernet module and the OLED/TFT displays are add-ons that most boards do not have, so they default to `"false"` and you turn on the ones you fitted.
+
+> **Changed defaults.** `enable_led` and `enable_lan` used to default to `"true"`. If you import one of these configs as a package and rely on either, set it explicitly — otherwise your next build drops the LED or the Ethernet. This matters most for devices adopted from an `-eth` factory image, whose dashboard config needs `enable_lan: "true"` to keep the wired link. Note the sister repository [esparagus-media-center](https://github.com/sonocotta/esparagus-media-center) makes the opposite choice: its boards ship with all three populated, so LED, IR and Ethernet all default to `"true"` there.
 
 Notes:
 

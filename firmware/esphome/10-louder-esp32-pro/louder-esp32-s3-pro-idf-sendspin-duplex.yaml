@@ -57,7 +57,7 @@ substitutions:
   # (case-insensitive) disables the feature. A disabled feature is not
   # merged at all, so it claims no GPIO and costs no flash.
   # See firmware/esphome/README.md for the full notes.
-  enable_led: "true"   # WS2812 RGB LED on rgb_led_pin
+  enable_led: "false"   # WS2812 RGB LED on rgb_led_pin
   # No enable_tft / enable_lan / enable_ir here: this experiment config leaves
   # out the `spi_*`, `display_*` and `eth_*` pin substitutions those packages
   # need, so they stay manual edits - see the note in `packages:` below.

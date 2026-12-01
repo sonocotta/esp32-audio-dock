@@ -44,9 +44,9 @@ substitutions:
   # ===== Optional Hardware Feature Toggles =====
   # Accepts true/false either quoted or bare; anything that is not
   # "true" (case-insensitive) disables the feature.
-  enable_led: "true"      # WS2812 RGB LED on rgb_led_pin
+  enable_led: "false"      # WS2812 RGB LED on rgb_led_pin
   enable_ir: "true"       # IR receiver on ir_rx_pin
-  enable_lan: "true"      # W5500 Ethernet module on the SPI pins
+  enable_lan: "false"      # W5500 Ethernet module on the SPI pins
   enable_oled: "false"    # SH1106 OLED on the SPI pins - see the
                           # mutual-exclusion note at `packages:` below
 
