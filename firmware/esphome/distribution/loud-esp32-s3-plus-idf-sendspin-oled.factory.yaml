@@ -35,3 +35,15 @@ esphome:
 update:
   - id: !extend update_http_request
     source: https://sonocotta.github.io/esp32-audio-dock/artifacts/ota-manifest-loud-esp32s3-plus-sendspin-oled-latest.json
+
+# Lets anyone running their own ESPHome Dashboard "adopt" this device.
+# Points at the dev config, which defaults to `enable_oled: "false"` - the plain
+# image ships screen-less so boards with nothing connected don't burn CPU/RAM
+# driving it. Adopting therefore gives you this board's audio config with the
+# OLED compiled out. Turn it back on in the config your dashboard imported:
+#
+#   substitutions:
+#     enable_oled: "true"
+dashboard_import:
+  package_import_url: github://sonocotta/esp32-audio-dock/firmware/esphome/6-loud-esp32-plus/loud-esp32-s3-plus-idf-sendspin.yaml@main
+  import_full_config: false

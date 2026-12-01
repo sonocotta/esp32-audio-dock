@@ -25,7 +25,7 @@ substitutions:
   # (case-insensitive) disables the feature. A disabled feature is not
   # merged at all, so it claims no GPIO and costs no flash.
   # See firmware/esphome/README.md for the full notes.
-  enable_lan: "true"    # W5500 Ethernet module on the SPI pins
+  enable_lan: "false"    # W5500 Ethernet module on the SPI pins
   enable_oled: "false"  # SH1106 OLED on the SPI pins
   # No enable_led here: the voice-assist packages drive rgb_front_led as
   # the assistant's state UI and extend it with effects, so the LED is
