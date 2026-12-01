@@ -56,6 +56,21 @@ substitutions:
   # tas58xx_volume_max: 0dB
   # tas58xx_volume_min: -60dB
   # tas58xx_refresh_eq: AUTO
+
+  # ===== DAC I2C Address Override (optional) =====
+  # The driver derives the address from `tas58xx_variant` - 0x2D for the
+  # TAS5805M, 0x4C for the TAS5825M - which is what a default-strapped board
+  # wants, so leave this alone unless the DAC does not answer. A TAS5805M with
+  # the ADR pin strapped low sits at 0x2C instead, and every register write then
+  # NACKs:
+  #   [E][tas5805m:984]: Error code:2 writing to address:0x00
+  #   [E][component:204]: tas58xx.audio_dac was marked as failed
+  # Error code 2 is the I2C NACK; the `address:0x..` it prints is a DAC register
+  # (0x4C is the digital volume register), not the bus address, so it says
+  # nothing about the variant. Confirm against the I2C bus scan in the boot log,
+  # then uncomment this substitution *and* the addon package in `packages:`
+  # below. See the README, "Overriding the TAS58xx I2C Address".
+  # tas58xx_address: 0x2C
   
   # RGB LED
   rgb_led_pin: GPIO21
@@ -164,6 +179,9 @@ packages:
       #   biamp   -> dac-tas58xx-biamp.yaml    independent 15-band EQ per channel
       #   presets -> dac-tas58xx-presets.yaml  bi-amp with HF/LF filter presets
       - firmware/esphome/packages/dac-tas58xx${ '' if tas58xx_eq == 'ganged' else '-' + tas58xx_eq }.yaml
+      # Uncomment together with `tas58xx_address` above, for a board whose DAC
+      # is strapped to a non-default I2C address.
+      # - firmware/esphome/packages/dac-tas58xx-addon-address.yaml
 
       - firmware/esphome/packages/audio.yaml
       - firmware/esphome/packages/${ 'sendspin' if enable_led|string|lower == 'true' else 'sendspin-no-light' }.yaml

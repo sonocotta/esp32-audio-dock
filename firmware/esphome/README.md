@@ -41,6 +41,8 @@ This directory contains ESPHome firmware configurations for all ESP32 Audio Dock
   - [Configuration](#configuration)
     - [Customizing Device Name](#customizing-device-name)
     - [Customizing Pinout](#customizing-pinout)
+    - [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout)
+    - [Overriding the TAS58xx I2C Address](#overriding-the-tas58xx-i2c-address)
     - [Advanced Configuration](#advanced-configuration)
   - [Secrets Management](#secrets-management)
     - [Setup Secrets File](#setup-secrets-file)
@@ -800,6 +802,83 @@ substitutions:
   tas58xx_volume_min: -45dB
 ```
 
+### Overriding the TAS58xx I2C Address
+
+The `tas58xx` driver derives the DAC's I2C address from `tas58xx_variant`:
+0x2D for the TAS5805M, 0x4C for the TAS5825M. That is correct for a
+default-strapped board, so there is normally nothing to set.
+
+Some boards strap the DAC's address pin the other way. A TAS5805M with `ADR`
+low answers at **0x2C**, the driver still talks to 0x2D, and every register
+write NACKs:
+
+```
+[I][i2c:307]: Performing bus recovery
+[C][tas5805m:027]: Running setup
+[E][tas5805m:984]: Error code:2 writing to address:0x00
+[E][component:204]: tas58xx.audio_dac was marked as failed
+[E][tas5805m:984]: Error code:2 writing to address:0x4C
+[E][tas5805m:241]:   Error setup failed: 2
+```
+
+Read those lines carefully before concluding anything about the variant:
+
+- `Error code:2` is ESPHome's I2C `ERROR_NOT_ACKNOWLEDGED` — nothing answered
+  at the address the driver used.
+- The `address:0x..` in those messages is a **DAC register**, not the bus
+  address. `0x4C` is the digital volume register, `0x00` the page register.
+  It is *not* evidence that the build picked the TAS5825M.
+
+To confirm which variant was compiled in, look at the log tag: `tas5805m` or
+`tas5825m`. To find the real bus address, read the I2C scan from the boot log.
+The scan is logged at `CONFIG` level, which the board configs do not reach at
+boot — turn on the **Debug Logging** switch (it persists across reboots, see
+`monitoring.yaml`) and reset the board:
+
+```
+[C][i2c:174]: I2C Bus:
+[C][i2c:175]:   SDA Pin: GPIO8
+                SCL Pin: GPIO9
+                Frequency: 400000 Hz
+[C][i2c:191]:   Recovery: bus successfully recovered
+[C][i2c:027]: Results from bus scan:
+[C][i2c:034]: Found device at address 0x2C
+```
+
+Then set the address with the `dac-tas58xx-addon-address.yaml` package. In a
+board config, uncomment the substitution and the package line:
+
+```yaml
+substitutions:
+  tas58xx_address: 0x2C
+
+packages:
+  esparagus_remote:
+    files:
+      - firmware/esphome/packages/dac-tas58xx.yaml
+      - firmware/esphome/packages/dac-tas58xx-addon-address.yaml
+```
+
+Unlike the other `tas58xx_*` knobs, this one is not substitution-only: the
+addon package has to be merged after the DAC package, so a dashboard-imported
+config needs the package line in its own `packages:` block, placed after the
+entry that imports the board config.
+
+A successful boot reports the address it used and the register count:
+
+```
+[C][tas5805m:234]: Tas5805m Audio Dac:
+[C][tas5805m:244]:   Address: 0x2C
+[C][tas5805m:246]:   Registers Configured: 23
+```
+
+Note that on the component's `main` branch an explicit address is honoured for
+the TAS5805M only; for a TAS5825M the driver overwrites it with 0x4C, so such a
+board needs `tas58xx_branch: dev`.
+
+This is hardware-specific and deliberately left commented out in the board
+configs — the factory images keep the part's default address.
+
 ### Advanced Configuration
 
 Most functionality is imported from packages. To customize:
@@ -927,6 +1006,8 @@ The package system promotes code reusability across different hardware variants.
   These three are mutually exclusive and chosen by the `tas58xx_eq`
   substitution (`ganged` / `biamp` / `presets`) rather than by editing the
   package list - see [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout).
+
+- **`dac-tas58xx-addon-address.yaml`**: overrides the DAC's I2C address for a board whose TAS58xx is strapped away from the part's default (e.g. a TAS5805M with `ADR` low, at 0x2C instead of 0x2D). Merged after one of the three packages above and requires the `tas58xx_address` substitution - see [Overriding the TAS58xx I2C Address](#overriding-the-tas58xx-i2c-address).
 
 ### ADC Packages
 
