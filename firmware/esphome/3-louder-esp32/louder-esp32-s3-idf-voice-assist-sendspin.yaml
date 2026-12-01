@@ -69,6 +69,14 @@ substitutions:
   # tas58xx_refresh_eq: AUTO
   tas58xx_dac_restore_mode: ALWAYS_ON
 
+  # ===== DAC I2C Address Override (optional) =====
+  # Derived from `tas58xx_variant` (TAS5805M 0x2D, TAS5825M 0x4C). Set it only
+  # for a board strapped elsewhere - a TAS5805M with ADR low sits at 0x2C and
+  # every register write then NACKs. Confirm with the I2C scan in the boot log,
+  # then uncomment this and the addon package in `packages:` below.
+  # See README, "Overriding the TAS58xx I2C Address".
+  # tas58xx_address: 0x2C
+
   # RGB LED
   rgb_led_pin: GPIO21
 
@@ -188,6 +196,8 @@ packages:
       #   biamp   -> dac-tas58xx-biamp.yaml    independent 15-band EQ per channel
       #   presets -> dac-tas58xx-presets.yaml  bi-amp with HF/LF filter presets
       - firmware/esphome/packages/dac-tas58xx${ '' if tas58xx_eq == 'ganged' else '-' + tas58xx_eq }.yaml
+      # Uncomment with `tas58xx_address` above for a non-default DAC address.
+      # - firmware/esphome/packages/dac-tas58xx-addon-address.yaml
 
       - firmware/esphome/packages/audio.yaml
       - firmware/esphome/packages/sendspin.yaml
