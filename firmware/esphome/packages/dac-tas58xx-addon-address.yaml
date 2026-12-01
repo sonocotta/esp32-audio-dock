@@ -13,10 +13,12 @@
 # default-strapped DAC wants - so leaving this package out keeps the
 # existing behaviour untouched.
 #
-# Note: an explicit address is only honoured by a component branch that
-# supports it. On 'main' the address is replaced with the variant default
-# before it reaches the driver, so this addon has no effect there - use
-# tas58xx_branch: dev until that is fixed upstream.
+# Note: on the 'main' component branch this works for the TAS5805M but not
+# for the TAS5825M. `to_code` overwrites the configured address with 0x4C
+# whenever tas58xx_dac is TAS5825M, so a TAS5825M board needs
+# tas58xx_branch: dev until that is fixed upstream. A TAS5805M override - for
+# example 0x2C on a board with the DAC's ADR pin strapped low - is honoured
+# on 'main', because the variant default only applies when no address is given.
 # Dependencies: one of the dac-tas58xx*.yaml packages
 # ============================================================
 
