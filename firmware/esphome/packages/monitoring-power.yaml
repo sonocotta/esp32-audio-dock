@@ -12,8 +12,12 @@
 # Only ADC1 pins can be used — ADC2 is unavailable while Wi-Fi
 # is active.
 #
-# BOARD REVISION: the divider is populated from rev H9 (ESP32) and
-# rev K2 (ESP32-S3) onward. Do not enable this on earlier revisions.
+# BOARD REVISION: the divider is only populated from these revisions
+# onward. Do not enable this on anything earlier:
+#
+#   Louder-ESP32      rev H9    Louder-ESP32-S3  rev K2
+#   Amped-ESP32       rev L1    Amped-ESP32-S3   rev K2
+#
 # The ADC pin floats there, and nothing defines its level: the reading
 # is set by ESD-diode leakage and stray pickup, drifts over time, and
 # differs between boards. Multiplied by the divider ratio it lands
@@ -24,8 +28,9 @@
 #
 # Requires substitutions:
 #   - friendly_name
-#   - power_adc_pin   ADC1 pin wired to the divider
-#                     (GPIO36 on ESP32, GPIO4 on ESP32-S3)
+#   - power_adc_pin   ADC1 pin wired to the divider. Set by the board
+#                     config: GPIO36 (Louder-ESP32), GPIO34 (Amped-ESP32),
+#                     GPIO4 (both ESP32-S3 boards)
 #
 # Optional substitutions (override in main config to change defaults):
 #   - power_divider_ratio:    10.0 (default) divider ratio
