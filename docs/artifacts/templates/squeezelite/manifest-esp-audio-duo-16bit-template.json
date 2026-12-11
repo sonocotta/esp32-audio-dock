@@ -34,7 +34,7 @@
                     "offset": 1376256
                 },
                 {
-                    "path": "binaries/nvs-settings/esp-audio-duo-settings.bin",
+                    "path": "binaries/nvs-settings/loud-esp-duo-settings.bin",
                     "offset": 4128768
                 }
             ]
