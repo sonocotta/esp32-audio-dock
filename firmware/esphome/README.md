@@ -43,6 +43,7 @@ This directory contains ESPHome firmware configurations for all ESP32 Audio Dock
     - [Customizing Pinout](#customizing-pinout)
     - [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout)
     - [Overriding the TAS58xx I2C Address](#overriding-the-tas58xx-i2c-address)
+    - [Monitoring the Supply Voltage](#monitoring-the-supply-voltage)
     - [Advanced Configuration](#advanced-configuration)
   - [Secrets Management](#secrets-management)
     - [Setup Secrets File](#setup-secrets-file)
@@ -162,7 +163,7 @@ Each hardware variant has 3-4 firmware options depending on your use case.
 - `louder-esp32-s3-idf-voice-assist-sendspin.yaml` - Voice assistant with Sendspin synchronized playback (S3 only)
 
 **Packages used**: `dac-tas58xx.yaml`, `audio.yaml`, `audio-addon-external-dac.yaml`, `media-player.yaml`, `media-player-addon-dac-enable.yaml`, `media-player-addon-tas58xx.yaml`, `light.yaml`, `ir-receiver.yaml`, `monitoring.yaml`, `oled.yaml`  
-**Optional**: `ethernet-w5500.yaml`
+**Optional**: `ethernet-w5500.yaml`, `monitoring-power.yaml` (supply voltage sense on `GPIO36`, needs rev H9 / rev K2 — see [Monitoring the Supply Voltage](#monitoring-the-supply-voltage))
 
 <img width="923" height="1224" alt="image" src="https://github.com/user-attachments/assets/36084c57-3cf2-4ce3-bc2d-26e8d5b52b04" />
 
@@ -185,7 +186,7 @@ Each hardware variant has 3-4 firmware options depending on your use case.
 - `amped-esp32-s3-idf-voice-assist-sendspin.yaml` - Voice assistant with Sendspin synchronized playback (S3 only)
 
 **Packages used**: `audio.yaml`, `media-player.yaml`, `amp-unmute.yaml`, `media-player-addon-amp-unmute.yaml`, `light.yaml`, `ir-receiver.yaml`, `monitoring.yaml`, `oled.yaml`  
-**Optional**: `ethernet-w5500.yaml`
+**Optional**: `ethernet-w5500.yaml`, `monitoring-power.yaml` (supply voltage sense on `GPIO34` / `GPIO4`, needs rev L1 / rev K2 — see [Monitoring the Supply Voltage](#monitoring-the-supply-voltage))
 
 <img width="923" height="1224" alt="image" src="https://github.com/user-attachments/assets/2b68df50-4e4d-4217-b161-adc9de40eb6e" />
 
@@ -879,6 +880,63 @@ board needs `tas58xx_branch: dev`.
 This is hardware-specific and deliberately left commented out in the board
 configs — the factory images keep the part's default address.
 
+### Monitoring the Supply Voltage
+
+Louder-ESP32 and Amped-ESP32 carry a 10:1 resistive divider from the DC input
+to an ADC1 pin, so the firmware can report what the board is actually being fed.
+`monitoring-power.yaml` turns that into a **Supply Voltage** sensor.
+
+It ships **commented out**. The `power_adc_pin` substitution is already set in
+every config, so enabling it is a one-line edit — uncomment the package:
+
+```yaml
+      - firmware/esphome/packages/monitoring.yaml
+      - firmware/esphome/packages/monitoring-power.yaml
+      - firmware/esphome/packages/monitoring-wifi.yaml
+```
+
+**Check your board revision first.** The divider footprints are only populated
+from these revisions onward:
+
+| Board | ADC pin | Channel | Populated from |
+| --- | --- | --- | --- |
+| Louder-ESP32 | `GPIO36` | ADC1_CH0 | rev **H9** |
+| Louder-ESP32-S3 | `GPIO4` | ADC1_CH3 | rev **K2** |
+| Amped-ESP32 | `GPIO34` | ADC1_CH6 | rev **L1** |
+| Amped-ESP32-S3 | `GPIO4` | ADC1_CH3 | rev **K2** |
+
+On an earlier board the pin is left floating and **nothing defines its level**.
+The reading is then set by ESD-diode leakage and stray pickup: it drifts, it
+differs between boards, and once multiplied by the divider ratio it can land
+anywhere in 0..31 V. The averaging and median filters in the package smooth that
+into a steady, plausible-looking, entirely fake voltage — which is worse than no
+sensor at all, because nothing about it looks wrong. `GPIO34`-`GPIO39` on the
+classic ESP32 are input-only pads with no internal pull-up or pull-down, so this
+cannot be pinned down in software.
+
+A quick sanity check on a populated board: with the board running from USB only,
+the sensor should read close to 5 V, and the raw ADC voltage should be a tenth of
+that. A reading that sits at some arbitrary value instead is the floating-pin
+case above.
+
+Defaults can be overridden per board if your divider differs:
+
+```yaml
+substitutions:
+  power_divider_ratio: "10.0"   # divider ratio the raw reading is scaled by
+  power_adc_attenuation: 12db   # 0..3.1V range, covers VCC/10 for a 5..26V input
+  power_update_interval: 60s
+```
+
+Only ADC1 pins work — ADC2 is unavailable while Wi-Fi is active.
+
+> **Watching readings over USB.** `monitoring.yaml` defines a **Debug Logging**
+> switch with `restore_mode: RESTORE_DEFAULT_OFF`, and its turn-off action runs
+> `logger.set_level: INFO` during boot. That overrides `logger: initial_level:`,
+> so the sensor's state publishes — which log at `DEBUG` — stay hidden on the
+> serial console even if you build with `initial_level: DEBUG`. Turn the Debug
+> Logging switch on at runtime to see them.
+
 ### Advanced Configuration
 
 Most functionality is imported from packages. To customize:
@@ -990,6 +1048,7 @@ The package system promotes code reusability across different hardware variants.
 - **`ir-receiver.yaml`**: Infrared remote control
 - **`monitoring.yaml`**: Debug and system monitoring
 - **`monitoring-wifi.yaml`**: Extended Wi-Fi diagnostics — signal strength, IP address, and connection state sensors
+- **`monitoring-power.yaml`**: Supply voltage sensor, read through the board's 10:1 divider on an ADC1 pin. Opt-in: requires the `power_adc_pin` substitution and a board revision that actually populates the divider — see [Monitoring the Supply Voltage](#monitoring-the-supply-voltage)
 - **`oled.yaml`**: SSD1306 OLED display
 - **`tft-spi.yaml`**: TFT SPI display (ST7789/ILI9341) — used on Pro boards
 - **`fan.yaml`**: Active fan control with temperature sensor — used on Pro boards

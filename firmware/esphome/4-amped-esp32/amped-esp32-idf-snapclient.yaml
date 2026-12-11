@@ -53,6 +53,9 @@ substitutions:
   # IR Receiver
   ir_rx_pin: GPIO39
 
+  # Supply voltage sense (10:1 divider, ADC1_CH6), populated from rev L1
+  power_adc_pin: GPIO34
+
   # Ethernet (W5500)
   eth_cs_pin: GPIO05
   eth_interrupt_pin: GPIO35
@@ -144,6 +147,9 @@ packages:
       - firmware/esphome/packages/${ 'light' if enable_led|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/${ 'ir-receiver' if enable_ir|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/monitoring.yaml
+      # Optional supply voltage sense (uncomment to enable, requires rev L1 or newer;
+      # earlier revisions leave the divider unpopulated and the ADC pin floating)
+      # - firmware/esphome/packages/monitoring-power.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
       - firmware/esphome/packages/${ 'monitoring-eth' if enable_lan|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/amp-unmute.yaml
