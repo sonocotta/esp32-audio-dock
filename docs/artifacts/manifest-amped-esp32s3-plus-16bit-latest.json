@@ -11,31 +11,31 @@
       "parts": [
         {
           "path": "binaries/I2S-4MFlash-sdkconfig.esp32s3-16bit/bootloader-ee1720c7.bin",
-          "offset": "0x0"
+          "offset": 0
         },
         {
           "path": "binaries/I2S-4MFlash-sdkconfig.esp32s3-16bit/partition-table-ee1720c7.bin",
-          "offset": "0x8000"
+          "offset": 32768
         },
         {
           "path": "binaries/nvs-settings/common-esp-nvs.bin",
-          "offset": "0x9000"
+          "offset": 36864
         },
         {
           "path": "binaries/I2S-4MFlash-sdkconfig.esp32s3-16bit/ota_data_initial-ee1720c7.bin",
-          "offset": "0xd000"
+          "offset": 53248
         },
         {
           "path": "binaries/I2S-4MFlash-sdkconfig.esp32s3-16bit/recovery-ee1720c7.bin",
-          "offset": "0x10000"
+          "offset": 65536
         },
         {
           "path": "binaries/I2S-4MFlash-sdkconfig.esp32s3-16bit/squeezelite-ee1720c7.bin",
-          "offset": "0x150000"
+          "offset": 1376256
         },
         {
           "path": "binaries/nvs-settings/amped-esp32s3-plus-settings.bin",
-          "offset": "0x3f0000"
+          "offset": 4128768
         }
       ]
     }
