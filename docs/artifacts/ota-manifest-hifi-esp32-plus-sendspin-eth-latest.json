@@ -1,14 +1,14 @@
 {
   "name": "hifi-esp32-plus-sendspin-eth",
-  "version": "2026.12.11-1c6a1a4a",
+  "version": "2026.12.15-87893e25",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "b742f2b7cb3b99949cc8065535a2fc9f",
+        "md5": "4083aa654ecbc4c608978d155ce4dc56",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/hifi-esp32-plus-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/1c6a1a4a",
-        "summary": "HiFi-ESP32-Plus Sendspin Ethernet firmware 2026.12.11-1c6a1a4a"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/87893e25",
+        "summary": "HiFi-ESP32-Plus Sendspin Ethernet firmware 2026.12.15-87893e25"
       }
     }
   ],

@@ -1,14 +1,14 @@
 {
   "name": "hifi-esp32-plus-sendspin-oled",
-  "version": "2026.12.11-1c6a1a4a",
+  "version": "2026.12.15-87893e25",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "7d6f743c27fbbda32fdb55b61d01a695",
+        "md5": "209d928e52280499f17403fdecf1058d",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/hifi-esp32-plus-sendspin-oled/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/1c6a1a4a",
-        "summary": "HiFi-ESP32-Plus Sendspin firmware (OLED screen) 2026.12.11-1c6a1a4a"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/87893e25",
+        "summary": "HiFi-ESP32-Plus Sendspin firmware (OLED screen) 2026.12.15-87893e25"
       }
     }
   ],
