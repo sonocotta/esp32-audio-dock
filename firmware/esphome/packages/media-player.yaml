@@ -82,16 +82,27 @@ script:
       - mixer_speaker.apply_ducking:
             id: media_mixer_input
             decibel_reduction: 30
-            duration: 0.5s
-      - wait_until:
-          media_player.is_announcing: external_media_player
-      - delay: 0.75s
+            duration: 0.1s
+      # There is one output volume for both pipelines, so switch it before the
+      # announcement becomes audible: the player reports ANNOUNCING ahead of the
+      # first sample. With music playing, first let the not yet ducked samples
+      # drain from the output buffer, or they would play at the announce volume.
+      - if:
+          condition:
+            not:
+              speaker.is_stopped: media_mixer_input
+          then:
+            - delay: ${audio_buffer_duration}
       - media_player.volume_set:
           id: external_media_player
           volume: !lambda "return id(announce_volume).state / 100.0;"
+      # The player leaves ANNOUNCING while the tail of the announcement is still
+      # buffered, so also wait for its speaker to run dry.
       - wait_until:
-          - not:
-              media_player.is_announcing: external_media_player
+          and:
+            - not:
+                media_player.is_announcing: external_media_player
+            - speaker.is_stopped: announcement_mixer_input
       - mixer_speaker.apply_ducking:
                 id: media_mixer_input
                 decibel_reduction: 0
