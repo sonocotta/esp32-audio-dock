@@ -6,12 +6,12 @@ on:
       - main
     paths:
       - 'firmware/esphome/**'
-      - '.github/workflows/build-esphome.yml'
+      - '.github/workflows/build-esphome-configs.yml'
       - '!firmware/esphome/packages-archive/**'
   pull_request:
     paths:
       - 'firmware/esphome/**'
-      - '.github/workflows/build-esphome.yml'
+      - '.github/workflows/build-esphome-configs.yml'
       - '!firmware/esphome/packages-archive/**'
 jobs:
   prepare:
