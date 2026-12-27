@@ -7,10 +7,18 @@
 #   - i2s_bclk_pin
 #   - i2s_dout_pin
 #   - task_stack_in_psram
+# Optional substitutions:
+#   - audio_bits_per_sample: "16" (default) or "24". Bit depth of the media
+#     path: the Sendspin decoder, the media resampler and the mixer. At "24"
+#     the DAC is fed 24-bit samples in 32-bit I2S slots. Announcements stay
+#     16-bit; the mixer converts them. Set it in the device config.
 # ============================================================
 
 substitutions:
   audio_buffer_duration: 100ms
+  # See "Optional substitutions" above. Packages that follow it (sendspin,
+  # dac-pcm5122) carry the same default.
+  audio_bits_per_sample: "16"
   bits_per_sample: 16bit
 
 i2s_audio:
@@ -24,7 +32,8 @@ speaker:
     i2s_audio_id: i2s_out
     sample_rate: 48000
     i2s_dout_pin: ${i2s_dout_pin}
-    bits_per_sample: ${bits_per_sample}
+    # 24-bit audio travels in 32-bit slots; otherwise the board's own slot width.
+    bits_per_sample: ${ '32bit' if audio_bits_per_sample|string == '24' else bits_per_sample }
     dac_type: external
     channel: stereo
     timeout: never
@@ -34,6 +43,9 @@ speaker:
     id: mixer_speaker_id
     output_speaker: i2s_speaker_id
     num_channels: 2
+    # Mix at 24 bits for 24-bit audio; otherwise at the I2S slot width, which
+    # is what the mixer picks when left unset.
+    bits_per_sample: ${ 24 if audio_bits_per_sample|string == '24' else bits_per_sample|string|replace('bit', '')|int }
     task_stack_in_psram: ${task_stack_in_psram}
     source_speakers:
       - id: announcement_mixer_input
@@ -46,7 +58,7 @@ speaker:
     output_speaker: media_mixer_input
     task_stack_in_psram: ${task_stack_in_psram}
     sample_rate: 48000
-    bits_per_sample: 16
+    bits_per_sample: ${audio_bits_per_sample}
 
   - platform: resampler
     id: announcement_resampling_speaker
