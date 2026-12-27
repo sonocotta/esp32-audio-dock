@@ -1,14 +1,14 @@
 {
   "name": "louder-esp32s3-plus-sendspin-oled",
-  "version": "2026.12.27-e3eba86e",
+  "version": "2026.12.27-f556ca17",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "bf41bfa36bb833952a1dd225964c227f",
+        "md5": "284483578b710b8cc8f105cde0589f09",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/louder-esp32s3-plus-sendspin-oled/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/e3eba86e",
-        "summary": "Louder-ESP32-S3-Plus Sendspin firmware (OLED screen) 2026.12.27-e3eba86e"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/f556ca17",
+        "summary": "Louder-ESP32-S3-Plus Sendspin firmware (OLED screen) 2026.12.27-f556ca17"
       }
     }
   ],
