@@ -19,6 +19,12 @@ globals:
   - id: current_volume
     type: float
     initial_value: '0.2'
+  # The volume to restore after an announcement. Kept apart from current_volume,
+  # which sendspin-addon-rotary keeps in step with the live player volume and
+  # so would hold the announce volume by the time the announcement ends.
+  - id: volume_before_announcement
+    type: float
+    initial_value: '0.2'
   - id: announcement_triggered
     type: bool
     initial_value: 'false'
@@ -68,7 +74,7 @@ script:
     then:
       - lambda: |-
           id(announcement_triggered) = true;
-          id(current_volume) = id(external_media_player).volume;
+          id(volume_before_announcement) = id(external_media_player).volume;
       - if:
           condition:
             lambda: return ${media_player_led_control};
@@ -87,10 +93,11 @@ script:
       # announcement becomes audible: the player reports ANNOUNCING ahead of the
       # first sample. With music playing, first let the not yet ducked samples
       # drain from the output buffer, or they would play at the announce volume.
+      # The mixer inputs run with `timeout: never` (audio.yaml), so they never
+      # reach the stopped state once used: ask whether audio is still buffered.
       - if:
           condition:
-            not:
-              speaker.is_stopped: media_mixer_input
+            lambda: return id(media_mixer_input).has_buffered_data();
           then:
             - delay: ${audio_buffer_duration}
       - media_player.volume_set:
@@ -98,18 +105,23 @@ script:
           volume: !lambda "return id(announce_volume).state / 100.0;"
       # The player leaves ANNOUNCING while the tail of the announcement is still
       # buffered, so also wait for its speaker to run dry.
+      # Waiting for announcement_mixer_input to stop never ends (see above) and
+      # left the media ducked and at the announce volume. The timeout is a safety
+      # net so a condition that never clears cannot do that again.
       - wait_until:
-          and:
-            - not:
-                media_player.is_announcing: external_media_player
-            - speaker.is_stopped: announcement_mixer_input
+          condition:
+            and:
+              - not:
+                  media_player.is_announcing: external_media_player
+              - lambda: return !id(announcement_mixer_input).has_buffered_data();
+          timeout: 5min
       - mixer_speaker.apply_ducking:
                 id: media_mixer_input
                 decibel_reduction: 0
                 duration: 1.0s
       - media_player.volume_set:
           id: external_media_player
-          volume: !lambda "return id(current_volume);"
+          volume: !lambda "return id(volume_before_announcement);"
       - if:
           condition:
             lambda: return ${media_player_led_control};
