@@ -1,14 +1,14 @@
 {
   "name": "amped-esp32s3-sendspin-eth",
-  "version": "2026.12.15-87893e25",
+  "version": "2026.12.27-e3eba86e",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "e04160f3381be82eb4c16f31638be1f4",
+        "md5": "044e4c9b3f5604a8fe5b48ebee4cf9bd",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/amped-esp32s3-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/87893e25",
-        "summary": "Amped-ESP32-S3 Sendspin Ethernet firmware 2026.12.15-87893e25"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/e3eba86e",
+        "summary": "Amped-ESP32-S3 Sendspin Ethernet firmware 2026.12.27-e3eba86e"
       }
     }
   ],

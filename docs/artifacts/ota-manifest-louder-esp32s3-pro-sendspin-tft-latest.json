@@ -1,14 +1,14 @@
 {
   "name": "louder-esp32s3-pro-sendspin-tft",
-  "version": "2026.12.15-87893e25",
+  "version": "2026.12.27-e3eba86e",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "8ae940591fb0a3980f4623419524abbb",
+        "md5": "d8eb5829c9272b0421575fa6d425cc7c",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/louder-esp32s3-pro-sendspin-tft/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/87893e25",
-        "summary": "Louder-ESP32-Pro Sendspin firmware (TFT screen) 2026.12.15-87893e25"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/e3eba86e",
+        "summary": "Louder-ESP32-Pro Sendspin firmware (TFT screen) 2026.12.27-e3eba86e"
       }
     }
   ],

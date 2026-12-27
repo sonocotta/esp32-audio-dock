@@ -1,14 +1,14 @@
 {
   "name": "louder-esp32-plus-sendspin",
-  "version": "2026.12.15-87893e25",
+  "version": "2026.12.27-e3eba86e",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "26b4add51a8e813a4ffd7a83d30fad74",
+        "md5": "aabc66b12905dd7f8f3609cb61f8a431",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/louder-esp32-plus-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/87893e25",
-        "summary": "Louder-ESP32-Plus Sendspin firmware 2026.12.15-87893e25"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/e3eba86e",
+        "summary": "Louder-ESP32-Plus Sendspin firmware 2026.12.27-e3eba86e"
       }
     }
   ],
