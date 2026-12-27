@@ -95,7 +95,10 @@ esp32:
   cpu_frequency: 240MHz
   framework:
     type: esp-idf
-    version: recommended
+    # Pinned: ESP-IDF 6 (ESPHome 2026.12's "recommended") dropped the built-in
+    # json (cJSON) component, which the snapclient component's lightsnapcast
+    # still requires. Return to recommended once snapclient supports IDF 6.
+    version: 5.5.6
     advanced:
       # Keep only the generic SPI flash driver. ESP-IDF otherwise links one
       # driver per vendor (gd, issi, mxic, winbond, boya, th) and uses just the
