@@ -76,7 +76,11 @@ sendspin:
 media_source:
   - platform: sendspin
     id: sendspin_source
-    decode_memory: internal
+    # ESP32-S3 boards (task_stack_in_psram: "true") decode into PSRAM and run
+    # their task stacks there, freeing internal RAM. Classic ESP32 boards
+    # ("false") keep both in internal RAM.
+    decode_memory: ${ 'psram' if task_stack_in_psram|string|lower == 'true' else 'internal' }
+    task_stack_in_psram: ${task_stack_in_psram}
     static_delay_adjustable: true
     # Codecs this client advertises to the Sendspin server. Opus is left out on
     # purpose: we'd rather not ship a codec with unresolved patent-licensing
@@ -90,10 +94,12 @@ media_source:
   - platform: audio_http
     id: http_media_source
     buffer_size: ${media_source_buffer_size}
+    task_stack_in_psram: ${task_stack_in_psram}
 
   - platform: audio_http
     id: http_announcement_source
     buffer_size: ${media_source_buffer_size}
+    task_stack_in_psram: ${task_stack_in_psram}
 
 media_player:
   - platform: sendspin
