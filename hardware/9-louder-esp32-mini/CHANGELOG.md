@@ -23,6 +23,10 @@ Changes before rev B1 (42mm) and rev C2 (55mm) were not recorded. Rev C1 is incl
 
 ### Rev B1 (42mm), compared with rev B
 
+| Front | Back |
+|---|---|
+| _Rev B1 front render to be added_ | _Rev B1 back render to be added_ |
+
 **Antenna**
 
 - ANT1 is added as a BOM-only part, as on rev C1. It is a loose part with a u.FL cable that plugs into the ESP32 module, so it has no copper or silkscreen.
@@ -41,11 +45,19 @@ Changes before rev B1 (42mm) and rev C2 (55mm) were not recorded. Rev C1 is incl
 
 ### Rev C2 (55mm), compared with rev C1
 
+| Front | Back |
+|---|---|
+| _Rev C2 front render to be added_ | _Rev C2 back render to be added_ |
+
 - The bulk capacitors are now 470uF 25V (C27, C34: RST470UF25V032) instead of 16V, for USB-PD at up to 20V.
 - D2's supply pin is left open, because VUSB can be well above 5V.
 - The ground fill was redrawn. The amplifier, PD chip, 3.3V regulator, ESP32 and USB connector grounds connect to it solidly.
 
 ### Rev C1 (55mm)
+
+| Front | Back |
+|---|---|
+| _Rev C1 front render to be added_ | _Rev C1 back render to be added_ |
 
 - Compared with rev C, the BOM adds the antenna (ANT1), GPIO test pads and solder jumpers JP1-JP3. Other changes were not recorded.
 - **The bulk capacitors (C27, C34) are rated 16V, so firmware must not request more than 15V.** Rev C2 fixes this.
