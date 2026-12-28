@@ -25,7 +25,7 @@ Changes before rev B1 (42mm) and rev C2 (55mm) were not recorded. Rev C1 is incl
 
 | Front | Back |
 |---|---|
-| _Rev B1 front render to be added_ | _Rev B1 back render to be added_ |
+| ![Rev B1 front](renders/louder-esp32-mini-b1-front.png) | ![Rev B1 back](renders/louder-esp32-mini-b1-back.png) |
 
 **Antenna**
 
@@ -47,7 +47,7 @@ Changes before rev B1 (42mm) and rev C2 (55mm) were not recorded. Rev C1 is incl
 
 | Front | Back |
 |---|---|
-| _Rev C2 front render to be added_ | _Rev C2 back render to be added_ |
+| ![Rev C2 front](renders/louder-esp32-mini-c2-front.png) | ![Rev C2 back](renders/louder-esp32-mini-c2-back.png) |
 
 - The bulk capacitors are now 470uF 25V (C27, C34: RST470UF25V032) instead of 16V, for USB-PD at up to 20V.
 - D2's supply pin is left open, because VUSB can be well above 5V.
@@ -57,7 +57,7 @@ Changes before rev B1 (42mm) and rev C2 (55mm) were not recorded. Rev C1 is incl
 
 | Front | Back |
 |---|---|
-| _Rev C1 front render to be added_ | _Rev C1 back render to be added_ |
+| ![Rev C1 front](renders/louder-esp32-mini-c1-front.png) | ![Rev C1 back](renders/louder-esp32-mini-c1-back.png) |
 
 - Compared with rev C, the BOM adds the antenna (ANT1), GPIO test pads and solder jumpers JP1-JP3. Other changes were not recorded.
 - **The bulk capacitors (C27, C34) are rated 16V, so firmware must not request more than 15V.** Rev C2 fixes this.
