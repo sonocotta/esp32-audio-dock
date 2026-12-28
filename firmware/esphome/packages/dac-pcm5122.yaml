@@ -7,6 +7,9 @@
 # ============================================================
 
 substitutions:
+  # Follows audio.yaml: at "24" the I2S slots are 32 bits wide, and the DAC
+  # has to read them at that word length or it keeps only the top 16 bits.
+  audio_bits_per_sample: "16"
   pcm5122_dac_restore_mode: ALWAYS_OFF
   pcm5122_dac_analog_gain: 0dB
   pcm5122_i2c_address: 0x4d
@@ -24,6 +27,7 @@ audio_dac:
   - platform: pcm5122
     id: external_dac
     address: ${pcm5122_i2c_address}          # I2C address of the DAC, it is 0x4C n the HiFi-ESP32 Rev H, and 0x4D on the rev H1+
+    bits_per_sample: ${ '32bit' if audio_bits_per_sample|string == '24' else '16bit' }
     volume_max_db: ${pcm5122_max_volume_db}  # maximum volume range 0dB, can go up to +24dB
     volume_min_db: ${pcm5122_min_volume_db}  # minimum volume range -60dB, can go down to -103dB
     analog_gain: ${pcm5122_dac_analog_gain}  # or -6Db for 1V RMS output, default is 0dB = 2V RMS output

@@ -510,6 +510,25 @@ Sendspin synchronized audio playback:
 
 <img width="846" height="1198" alt="image" src="https://github.com/user-attachments/assets/54a9b535-8296-4267-bf6b-4abd00b070f8" />
 
+#### 24-bit playback
+
+Sendspin plays 16-bit audio by default. To play 24-bit, set this in the device config's `substitutions:`:
+
+```yaml
+substitutions:
+  audio_bits_per_sample: "24"
+```
+
+That runs the Sendspin decoder, the media resampler and the mixer at 24 bits, and sends the audio to the DAC in 32-bit I2S slots. Announcements and TTS stay 16-bit; the mixer converts them. Set `"16"` to go back.
+
+Before switching a board, keep in mind:
+
+- **TAS5805M / TAS5825M**: read 32-bit slots without any driver change. Tested on the TAS5825M (Louder Esparagus Plus S3).
+- **PCM5122**: the `dac-pcm5122` packages switch the DAC's word length along with the setting. A config that sets up its own PCM5122 has to set `bits_per_sample: 32bit` on it, or the DAC keeps only the top 16 bits.
+- **MA12070P**: already runs 32-bit slots; only the mixer and decoder change.
+- **MAX98357A** and other DACs without a driver detect the slot width themselves, but gain little from 24-bit.
+- **Classic ESP32 (no S3)**: 24-bit costs more CPU and internal RAM. Test it on the board before relying on it.
+
 #### Pairing with Music Assistant
 
 Music Assistant 2.11 and newer can *pair* with a Sendspin player, so the player trusts that server from then on. The Sendspin configs support this with a 6-digit pairing code that the device shows in Home Assistant.

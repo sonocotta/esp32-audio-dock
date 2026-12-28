@@ -15,6 +15,9 @@
 # ============================================================
 
 substitutions:
+  # Bit depth Sendspin decodes at: "16" or "24". Defined in audio.yaml;
+  # set it in the device config.
+  audio_bits_per_sample: "16"
   media_source_buffer_size: 200000
 
   # Device information reported to the Sendspin server in the client/hello
@@ -77,6 +80,7 @@ media_source:
     # ("false") keep both in internal RAM.
     decode_memory: ${ 'psram' if task_stack_in_psram|string|lower == 'true' else 'internal' }
     task_stack_in_psram: ${task_stack_in_psram}
+    bits_per_sample: ${audio_bits_per_sample}
     static_delay_adjustable: true
     # Codecs this client advertises to the Sendspin server. Opus is left out on
     # purpose: we'd rather not ship a codec with unresolved patent-licensing
