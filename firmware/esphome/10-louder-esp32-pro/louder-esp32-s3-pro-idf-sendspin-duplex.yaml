@@ -58,6 +58,7 @@ substitutions:
   # merged at all, so it claims no GPIO and costs no flash.
   # See firmware/esphome/README.md for the full notes.
   enable_led: "false"   # WS2812 RGB LED on rgb_led_pin
+  enable_pd: "true"    # CH224Q USB-PD controller, rev F and later; harmless on older boards
   # No enable_tft / enable_lan / enable_ir here: this experiment config leaves
   # out the `spi_*`, `display_*` and `eth_*` pin substitutions those packages
   # need, so they stay manual edits - see the note in `packages:` below.
@@ -134,7 +135,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.11.0
+  min_version: 2026.12.0
   name_add_mac_suffix: false
 
 esp32:
@@ -234,6 +235,8 @@ packages:
       - firmware/esphome/packages/${ 'light' if enable_led|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
+      # USB-PD controller (rev F). Older revisions do not have the chip and run fine with this on.
+      - firmware/esphome/packages/${ 'ch224q' if enable_pd|string|lower == 'true' else 'empty' }.yaml
 
       # Left out to keep the experiment to as few moving parts as
       # possible. The TFT and the W5500 share the SPI bus, so bringing

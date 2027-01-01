@@ -1138,6 +1138,7 @@ These addon packages extend snapclient with board-specific behavior:
 - **`amp-unmute.yaml`**: GPIO switch definition for TPA3110/TPA3128 amplifier mute control
 - **`ethernet-w5500.yaml`**: W5500 SPI Ethernet module (replaces Wi-Fi config when used)
 - **`husb238a.yaml`**: HUSB238A USB-PD sink controller over I2C — attached/voltage/current sensing, capabilities, and voltage selection (Louder-ESP32-Mini, optional)
+- **`ch224q.yaml`**: CH224Q USB-PD sink controller over I2C — contract status, voltage, maximum current, adapter capabilities, and voltage selection up to 20 V (Louder-ESP32-Pro rev F and later; on older revisions only this component fails and the rest runs as usual). Requires ESPHome 2026.12.0 or later
 
 ### Voice Assistant Packages
 
@@ -1214,6 +1215,7 @@ Every board config carries the toggles its board actually supports — check the
 | `enable_lan` | `"false"` | W5500 Ethernet, its diagnostic sensors, and the `network: priority:` list |
 | `enable_oled` | `"false"` | SH1106 OLED — clock when idle, track info when playing |
 | `enable_tft` | `"false"` | SPI TFT display (Louder-ESP32-Pro, in place of `enable_oled`) |
+| `enable_pd` | `"true"` | CH224Q USB-PD controller (Louder-ESP32-Pro). Fitted from rev F; safe to leave on for older revisions |
 | `sonocotta_ref` | `main` | The git ref the feature packages are pulled from — set it to the same ref you pinned the config at |
 
 Defaults follow what an ESP32-Audio-Dock board carries **as shipped**: the IR receiver is populated, so `enable_ir` defaults to `"true"`. The RGB LED, the W5500 Ethernet module and the OLED/TFT displays are add-ons that most boards do not have, so they default to `"false"` and you turn on the ones you fitted.

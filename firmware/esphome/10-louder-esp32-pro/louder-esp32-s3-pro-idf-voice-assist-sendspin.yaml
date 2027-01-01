@@ -27,6 +27,7 @@ substitutions:
   # See firmware/esphome/README.md for the full notes.
   enable_lan: "false"   # W5500 Ethernet module on the SPI pins
   enable_tft: "false"  # SPI TFT display on the SPI pins
+  enable_pd: "true"    # CH224Q USB-PD controller, rev F and later; harmless on older boards
   # No enable_led here: the voice-assist packages drive rgb_front_led as
   # the assistant's state UI and extend it with effects, so the LED is
   # required rather than optional on this config.
@@ -102,7 +103,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.11.0
+  min_version: 2026.12.0
   name_add_mac_suffix: false
 
 esp32:
@@ -214,6 +215,8 @@ packages:
       - firmware/esphome/packages/light.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
+      # USB-PD controller (rev F). Older revisions do not have the chip and run fine with this on.
+      - firmware/esphome/packages/${ 'ch224q' if enable_pd|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/${ 'monitoring-eth' if enable_lan|string|lower == 'true' else 'empty' }.yaml
       # Ethernet (W5500), running alongside `wifi:` via the network priority list above.
       # Shares the SPI pins with the display, so `enable_lan` and the display

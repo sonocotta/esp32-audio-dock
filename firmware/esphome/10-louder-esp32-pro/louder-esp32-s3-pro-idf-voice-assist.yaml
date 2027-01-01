@@ -18,6 +18,9 @@ substitutions:
   friendly_name: Louder-ESP32-Pro
   task_stack_in_psram: "true"
 
+  # Set to anything but "true" to leave the feature out of the build
+  enable_pd: "true"    # CH224Q USB-PD controller, rev F and later; harmless on older boards
+
   # Board-specific pinout configuration
   # I2S audio pins
   i2s_lrclk_pin: GPIO15
@@ -84,7 +87,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.11.0
+  min_version: 2026.12.0
   name_add_mac_suffix: false
 
 esp32:
@@ -178,6 +181,8 @@ packages:
       - firmware/esphome/packages/light.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
+      # USB-PD controller (rev F). Older revisions do not have the chip and run fine with this on.
+      - firmware/esphome/packages/${ 'ch224q' if enable_pd|string|lower == 'true' else 'empty' }.yaml
       # Optional ethernet (replace wifi config if you use this, you need to exclude OLED package if you do this to free up SPI bus)
       # - firmware/esphome/packages/ethernet-w5500.yaml
 
