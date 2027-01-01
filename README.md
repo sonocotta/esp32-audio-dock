@@ -41,6 +41,7 @@ ESP32 Audio Docks is a range of development boards (earlier docks) that allow yo
   - [Louder-ESP32 Mini](#louder-esp32-mini)
   - [Louder-ESP32 Pro](#louder-esp32-pro)
     - [Recommended power adapter](#recommended-power-adapter)
+    - [New revision (rev F): USB-PD voltage control](#new-revision-rev-f-usb-pd-voltage-control)
   - [Amped-ESP32 and Amped-ESP32-Plus](#amped-esp32-and-amped-esp32-plus)
     - [TPA3110 vs TAP3118 designs](#tpa3110-vs-tap3118-designs)
   - [Features](#features)
@@ -306,6 +307,22 @@ Louder-ESP32-Pro is designed to be powered from a USB-C power source, so powerin
 | [20V 3.25A 65W AC Laptop Power adapter Charger](https://pl.aliexpress.com/item/1005007070762655.html) | <img width="960" height="960" alt="image" src="https://github.com/user-attachments/assets/5eb26e50-d68c-425d-b89a-2ebeef7f8cf7" />
 
 It will also work from Quick-charge power adapters (9V, 12V) that support USB-PD protocol, and even bare USB-C power sources, but the maximum output will be limited to the power adapter's capabilities.
+
+### New revision (rev F): USB-PD voltage control
+
+> 🧪 **Rev F is being tested now and is not available to buy yet.** Once it passes all tests, all new stock will be rev F only.
+
+Rev F replaces the CH224K USB-PD trigger chip with the CH224Q, which is also connected to the ESP32-S3 over I2C. The board still requests 20V on its own at power-on, as before. What's new is that the firmware can talk to the chip, so from Home Assistant you can:
+
+- see which voltages and currents your power adapter offers
+- see the voltage in use and the maximum current available at that voltage
+- choose the supply voltage: 5V, 9V, 12V, 15V or 20V. Your choice is saved and requested again after a power cycle
+
+If the adapter does not offer the voltage you choose, the chip uses the next lower one that it does offer.
+
+**Firmware:** the [ESPHome configs](/firmware/esphome/10-louder-esp32-pro/) are the same for all revisions and need ESPHome 2026.12.0 or later. Rev E and earlier have no I2C connection to the USB-PD chip, so the USB-PD entities stay empty there and everything else works as usual. The `ch224q` driver is not in an ESPHome release yet. It is under review as [esphome/esphome#25209](https://github.com/esphome/esphome/pull/25209), and the configs pull it straight from that pull request until it ships.
+
+**Hardware:** [`hardware/10-louder-esp32-pro/rev-f/`](/hardware/10-louder-esp32-pro/rev-f/) — schematic, PCB, BOM, gerbers and 3D model.
 
 ## Amped-ESP32 and Amped-ESP32-Plus
 
