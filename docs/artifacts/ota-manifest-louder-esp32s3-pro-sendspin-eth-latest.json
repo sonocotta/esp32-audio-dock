@@ -1,14 +1,14 @@
 {
   "name": "louder-esp32s3-pro-sendspin-eth",
-  "version": "2026.12.28-f41a6390",
+  "version": "2027.01.01-0787439d",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "581c42e9337245752564ea7f292eb0c8",
+        "md5": "4eac1a59fb29b7db6d10b837b72a6ff9",
         "path": "https://sonocotta.github.io/esp32-audio-dock/artifacts/binaries/esphome/louder-esp32s3-pro-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/f41a6390",
-        "summary": "Louder-ESP32-Pro Sendspin Ethernet firmware 2026.12.28-f41a6390"
+        "release_url": "https://github.com/sonocotta/esp32-audio-dock/commit/0787439d",
+        "summary": "Louder-ESP32-Pro Sendspin Ethernet firmware 2027.01.01-0787439d"
       }
     }
   ],

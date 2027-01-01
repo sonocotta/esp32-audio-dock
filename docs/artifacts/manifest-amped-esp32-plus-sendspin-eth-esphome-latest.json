@@ -1,6 +1,6 @@
 {
   "name": "amped-esp32-plus-sendspin-eth",
-  "version": "2026.12.28-f41a6390",
+  "version": "2027.01.01-0787439d",
   "home_assistant_domain": "esphome",
   "funding_url": "https://esphome.io/guides/supporters.html",
   "new_install_prompt_erase": true,
