@@ -1,0 +1,50 @@
+# ============================================================
+# CH224Q - USB-PD Sink Controller (Louder-ESP32-Pro rev F and later)
+# ============================================================
+# Shows what the USB-C power adapter offers and lets you pick the supply
+# voltage from Home Assistant.
+#
+# Requires:
+#   - i2c already configured (sda/scl pins) in the main config
+#
+# Safe on Pro revisions without the chip (rev E and earlier): nothing answers
+# on I2C at boot, so the ch224q component alone is marked as failed. It logs an
+# error and its entities stay without a value; audio, Wi-Fi and everything else
+# run as usual. Set `enable_pd: "false"` to leave it out of your own build.
+# ============================================================
+
+substitutions:
+  # Highest voltage that can be requested. The TAS5825M is rated for up to
+  # 26.4 V, so never set this to 28V on a Louder board.
+  ch224q_max_voltage: 20V
+
+external_components:
+  # From the ESPHome pull request, until the component is part of a release
+  - source: github://pr#25209
+    components: [ ch224q ]
+    refresh: 24h
+
+ch224q:
+  max_voltage: ${ch224q_max_voltage}
+
+binary_sensor:
+  - platform: ch224q
+    pd_active: "USB-PD Active"
+
+sensor:
+  - platform: ch224q
+    voltage: "USB-PD Voltage"
+    current: "USB-PD Max Current"
+
+text_sensor:
+  - platform: ch224q
+    protocol: "USB-PD Protocol"
+    capabilities: "USB-PD Capabilities"
+
+select:
+  - platform: ch224q
+    voltage:
+      name: "USB-PD Requested Voltage"
+      # The chip goes back to 20 V when it loses power; request the saved
+      # voltage again at boot.
+      restore_value: true
